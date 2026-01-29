@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Search</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px;
+            justify-content: center;
+
+        }
+
+        .container {
+            width: 600px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+        }
+
+        .header {
+            margin-top: 10px;
+            margin-left: 140px;
+
+        }
+
+        .input_group {
+            margin-top: 40px;
+            margin-left: 100px;
+        }
+
+        .text {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            /* puts label above textarea */
+            width: 100%;
+
+        }
+
+        .text label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            /* space between label and textarea */
+            color: #000;
+        }
+
+        .text textarea {
+            width: 80%;
+            padding: 10px;
+            font-size: 14px;
+            resize: none;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+        .btn{
+            margin-top: 40px;
+            margin-bottom: 20px;
+            width: 80%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            height: 35px;
+        }
+        .pdf{
+            display: flex;
+            flex-direction: column;
+            margin-left: 90px;
+        }
+        .pdf input {
+            width: 100%;
+            
+        }
+        .pdf label{
+            margin-left: 20px;
+        }
+        
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Semantic Search</h1>
+        </div>
+        <div class="input_group">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="pdf">
+                <label for="pdf_file">Upload Pdf</label>
+                <input type="file" name="pdf_file" required>
+                </div>
+                <div class="text">
+                    <label for="question">Your Question</label>
+                    <textarea id="question" name="question" placeholder="What would you like to know about this pdf?"
+                        required></textarea>
+                </div>
+                <button type="submit" class="btn">Search </button>
+            </form>
+        </div>
+
+
+
+    </div>
+    {%if outputs %}
+    <p><h3>RESULT :</h3> {{outputs}}</p>
+    {%endif%}
+    <script>
+            if (performance.navigation.type === 1) {
+                window.location = "/";
+            }
+        </script>
+</body>
+
+</html>
